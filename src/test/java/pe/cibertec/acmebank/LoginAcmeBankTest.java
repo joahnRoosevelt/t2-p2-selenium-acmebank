@@ -44,6 +44,22 @@ class LoginAcmeBankTest {
         pausa();
     }
 
+
+    @Test
+    @DisplayName("Escenario 1: login exitoso muestra 'Bienvenido, admin'")
+    void loginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        pausa();
+
+        assertEquals("Bienvenido, admin", mensaje);
+    }
+
+
+
     // Pausa de 2 segundos (sleep) para poder ver y capturar el navegador
     private void pausa() {
         try {
