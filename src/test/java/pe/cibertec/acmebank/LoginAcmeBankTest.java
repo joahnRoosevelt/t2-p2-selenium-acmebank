@@ -37,6 +37,18 @@ class LoginAcmeBankTest {
         driver.get(url);
     }
 
+
+
+    @AfterEach
+    void tearDown() {
+        // C. Cerrar la sesión: cierra todas las ventanas y termina el chromedriver
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
+
+
     @Test
     @DisplayName("A: la página de login de ACME Bank se abre correctamente")
     void abrePaginaDeLogin() {
