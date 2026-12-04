@@ -73,6 +73,16 @@ class LoginAcmeBankTest {
     }
 
 
+    @Test
+    @DisplayName("Escenario 3: campos vacíos muestra 'Todos los campos son obligatorios'")
+    void camposVacios() {
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        pausa();
+
+        assertEquals("Todos los campos son obligatorios", mensaje);
+    }
 
 
 
