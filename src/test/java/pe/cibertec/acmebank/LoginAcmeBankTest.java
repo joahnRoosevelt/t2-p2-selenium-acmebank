@@ -59,6 +59,22 @@ class LoginAcmeBankTest {
     }
 
 
+    @Test
+    @DisplayName("Escenario 2: credenciales inválidas muestra 'Credenciales inválidas'")
+    void credencialesInvalidas() {
+        driver.findElement(By.id("username")).sendKeys("usuario_falso");
+        driver.findElement(By.id("password")).sendKeys("clave_mala");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        pausa();
+
+        assertEquals("Credenciales inválidas", mensaje);
+    }
+
+
+
+
 
     // Pausa de 2 segundos (sleep) para poder ver y capturar el navegador
     private void pausa() {
